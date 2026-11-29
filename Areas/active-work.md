@@ -14,4 +14,3 @@ you start; remove it when you stop, whatever the reason.
 
 | Agent/machine | Project | What | Since (UTC) |
 |---|---|---|---|
-| Cloud session (claude.ai/code) | pigeon-intel | Phase 1 foundation build + plan | 2026-11-29 |
