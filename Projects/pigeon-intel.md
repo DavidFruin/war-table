@@ -102,7 +102,9 @@ Details are in the repo's `docs/roadmap.md`.
 - [ ] Dave: set `alert_to` in the server's config to receive deal emails.
 - [ ] Decide what to do about the auction site that refuses the server: ask the site, or drop its collector from the schedule.
 - [ ] A way to run the tests on Citadel (needs system installs; Dave's call).
-- [ ] Ring reader (`Extract`): it doesn't read rings written number-first (e.g. `8007-AU17-BON`), and it can swallow a following word and year ("AU24 ARZ 2233 was 2024"). Found while loading the first final.
+- [x] Ring reader (`Extract`) fixed 2026-11-30, in the repo only: it now reads rings written number first (e.g. `8007-AU17-BON`), as number-club-year and year first, and no longer swallows nearby words ("AU24 ARZ 2233 was 2024"). Rings with no year ("TENTIL 1081") are still skipped on purpose: they read like bird names.
+- [ ] Put the ring-reader fix on the server, and add the 33 parents it can now read from the first final's listings. Dave's call.
+- [ ] Ring identity: the same US ring written number first (`8007-AU17-BON`) and letters first (`AU 2017 BON 8007`) gets two different identity keys, so it becomes two birds and isn't even suggested as a duplicate. Needs a decision on one standard order before changing `Ring::norm`.
 - [ ] Race-year qualification shows "unknown" until "held every year" and "birds that started training" have evidence.
 - [ ] Draft data-access emails to the US one-loft-race result archive operators (WinCompanion, oneloftrace.live).
 - [ ] A race-result importer for result-sheet PDFs and spreadsheets (needs one sample sheet from Dave).
