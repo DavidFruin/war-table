@@ -60,6 +60,7 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
   - This makes "no silent overwrite" structural rather than a habit.
 - **Ring identity:**
   - Exact key: letters and digits only, with a 4-digit year shortened to 2.
+  - US rings use one standard order, whatever order the seller wrote (Dave, 2026-11-30): club initial, year, loft (club code), number. So `8007-AU17-BON` and `AU 2017 BON 8007` are one ring, `AU17BON8007`. Without the club initial it's year, loft, number. Other countries' rings, and US rings where either number could be the year, keep the order written.
   - Fuzzy key (country prefix and leading zeros dropped): only *suggests* duplicates for review. Merges never happen automatically.
   - A merge keeps the old record (marked merged) and its ring as an alternative ring.
 - **Siblings:** "shares the sire, dam unknown" is its own group and is never shown as a full or half sibling.
@@ -103,8 +104,9 @@ Details are in the repo's `docs/roadmap.md`.
 - [ ] Decide what to do about the auction site that refuses the server: ask the site, or drop its collector from the schedule.
 - [ ] A way to run the tests on Citadel (needs system installs; Dave's call).
 - [x] Ring reader (`Extract`) fixed 2026-11-30, in the repo only: it now reads rings written number first (e.g. `8007-AU17-BON`), as number-club-year and year first, and no longer swallows nearby words ("AU24 ARZ 2233 was 2024"). Rings with no year ("TENTIL 1081") are still skipped on purpose: they read like bird names.
-- [ ] Put the ring-reader fix on the server, and add the 33 parents it can now read from the first final's listings. Dave's call.
-- [ ] Ring identity: the same US ring written number first (`8007-AU17-BON`) and letters first (`AU 2017 BON 8007`) gets two different identity keys, so it becomes two birds and isn't even suggested as a duplicate. Needs a decision on one standard order before changing `Ring::norm`.
+- [x] Ring identity: US rings keyed in one standard order (club initial, year, loft, number), done 2026-11-30 in the repo only. A re-key tool updates stored birds and never merges: same-ring pairs go to Review.
+- [ ] Put both ring changes on the server: update the code, re-key the stored birds (dry run first), and add the 33 parents the reader can now read from the first final's listings. Dave's call.
+- [ ] The database tests for the re-key tool haven't run anywhere yet (no database on Citadel). The server dry run is the first real check.
 - [ ] Race-year qualification shows "unknown" until "held every year" and "birds that started training" have evidence.
 - [ ] Draft data-access emails to the US one-loft-race result archive operators (WinCompanion, oneloftrace.live).
 - [ ] A race-result importer for result-sheet PDFs and spreadsheets (needs one sample sheet from Dave).
