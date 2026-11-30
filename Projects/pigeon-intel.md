@@ -21,6 +21,10 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
   - Deployed and working, login required. First run: 800 completed sales from one auction site, 0 errors, 1,125 birds scored, no deals yet. Scheduled collection and a daily backup are set up.
   - One of the three auction sites refuses the server's requests (403), so its collector logs an error on every run. Not worked around.
   - Tests: 54 passed in the building session. They couldn't be rerun on Citadel (see Handoff).
+- **First race results loaded, 2026-11-30:** one 2026 US one-loft final, all top-100 placings plus two extra lots, with the field size, and each bird's auction sale linked to its result.
+  - Loaded by hand from the race's own auction listings, through the app's own import code (dry run first, backup before). The server can't read that site itself.
+  - Results are stored as medium confidence: they come from the auction listings, not the official result sheet. The field size comes from a lot photo.
+  - Seller-named parents went in as low-confidence claims, as the collector does. Two misreads by the ring reader were corrected or dropped by hand.
 - **Done:**
   - Phase 1 foundation plus the §15 first milestone: ring identity, pedigree claims, siblings, races, auctions, family report, a source on every record.
   - Auction collectors for three sites, with a deal email.
@@ -98,6 +102,8 @@ Details are in the repo's `docs/roadmap.md`.
 - [ ] Dave: set `alert_to` in the server's config to receive deal emails.
 - [ ] Decide what to do about the auction site that refuses the server: ask the site, or drop its collector from the schedule.
 - [ ] A way to run the tests on Citadel (needs system installs; Dave's call).
+- [ ] Ring reader (`Extract`): it doesn't read rings written number-first (e.g. `8007-AU17-BON`), and it can swallow a following word and year ("AU24 ARZ 2233 was 2024"). Found while loading the first final.
+- [ ] Race-year qualification shows "unknown" until "held every year" and "birds that started training" have evidence.
 - [ ] Draft data-access emails to the US one-loft-race result archive operators (WinCompanion, oneloftrace.live).
 - [ ] A race-result importer for result-sheet PDFs and spreadsheets (needs one sample sheet from Dave).
 - [ ] Load 3–5 years of past finals with field sizes. Family insights become usable 1–3 months after that. Without the backfill, expect 2028–2029.
