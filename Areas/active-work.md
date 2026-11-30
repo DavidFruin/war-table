@@ -14,4 +14,3 @@ you start; remove it when you stop, whatever the reason.
 
 | Agent/machine | Project | What | Since (UTC) |
 |---|---|---|---|
-| Citadel / Claude Code | pigeon-intel | load one race final and its auction sales | 2026-11-30 17:45 |
