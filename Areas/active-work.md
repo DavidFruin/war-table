@@ -14,4 +14,3 @@ you start; remove it when you stop, whatever the reason.
 
 | Agent/machine | Project | What | Since (UTC) |
 |---|---|---|---|
-| Citadel / Claude Code | pigeon-intel | create GitHub repo from bundle, deploy to el1 | 2026-11-30 15:52 |
