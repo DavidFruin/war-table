@@ -100,6 +100,7 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
 Details are in the repo's `docs/roadmap.md`.
 
 ## Next steps
+- [ ] Pedigree research loop (started 2026-11-30): reads the published pedigrees of top finishers of the biggest one-loft races into the app, race by race, and flags super birds (birds in several top finishers' pedigrees) on a Super birds page. How: the repo's `top-race-pedigrees` skill. Where it stands: `research/top-race-pedigrees/progress.md` in the repo. First race loaded; the race list is next.
 - [x] Settings page, 2026-11-30: deal-email address with a test-email button, change your password, add a login, reset another login's password. Nothing needs the terminal now. Checked on the server by driving every form in a transaction that was rolled back; the new database tests haven't run (same gap as below).
 - [ ] Dave: put your email on the Settings page and press "Send a test email". The test email hasn't been sent yet, so delivery is unchecked.
 - [ ] Decide what to do about the auction site that refuses the server: ask the site, or drop its collector from the schedule.
