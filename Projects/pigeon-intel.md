@@ -48,7 +48,7 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
   - React (as in ssreact) was considered and rejected: it's a data-entry and reporting app for one user.
 - **Hosting:** a subdomain on Dave's server, its own database, login required. The code lives outside the web root.
 - **Deploy choices (2026-11-30):**
-  - `alert_to` is left empty until Dave sets it, so no mail goes to the placeholder address. Each scheduled run logs "email not sent" until then.
+  - The address deal emails go to is set on the app's Settings page (2026-11-30), not in the config. Until Dave saves one, each scheduled run logs "email not sent". Mail goes out with the From address as envelope sender, because the domain's mail policy rejects mail that doesn't line up.
   - Scheduled jobs follow `docs/deploy.md` exactly, including the collector for the site that refuses the server (Dave's choice).
   - Passwords were typed by Dave into a one-off script that wrote them straight to the server's files; no agent saw them.
   - No server details in this public note (Dave, 2026-11-30).
@@ -100,7 +100,8 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
 Details are in the repo's `docs/roadmap.md`.
 
 ## Next steps
-- [ ] Set `alert_to` in the server's config so deal emails go out. Dave gives the address; an agent sets it.
+- [x] Settings page, 2026-11-30: deal-email address with a test-email button, change your password, add a login, reset another login's password. Nothing needs the terminal now. Checked on the server by driving every form in a transaction that was rolled back; the new database tests haven't run (same gap as below).
+- [ ] Dave: put your email on the Settings page and press "Send a test email". The test email hasn't been sent yet, so delivery is unchecked.
 - [ ] Decide what to do about the auction site that refuses the server: ask the site, or drop its collector from the schedule.
 - [ ] A way to run the tests on Citadel (needs system installs; Dave's call).
 - [x] Ring reader (`Extract`) fixed and on the server 2026-11-30: it now reads rings written number first (e.g. `8007-AU17-BON`), as number-club-year and year first, and no longer swallows nearby words ("AU24 ARZ 2233 was 2024"). Rings with no year ("TENTIL 1081") are still skipped on purpose: they read like bird names.
