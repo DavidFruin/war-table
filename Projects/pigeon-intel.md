@@ -37,7 +37,7 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
 ## Handoff: how another agent takes this over
 1. **Code:** the private repo `DavidFruin/pigeon-intel`. On Citadel it's at `~/dev/pigeon-intel`.
 2. **Server details are deliberately not in this note** (war-table is public; Dave, 2026-11-30). Ask Dave before touching the deployment.
-3. **Never run `bin/demo-data.php` on the server** (it loads fictional birds). Deploying is Dave's call: no agent deploys or touches the server without his explicit go.
+3. **Never run `bin/demo-data.php` on the server** (it loads fictional birds). Deploying is Dave's call: no agent deploys or touches the server without his go. One go covers the whole update (Dave, 2026-11-30): the site isn't critical and a short outage is fine, so don't stop for step-by-step approvals. Dave doesn't use the terminal for this app: agents do every server step, and anything that needs his decision goes on the app's Review page.
 4. **Tests run locally only:** `PIGEON_DB_USER=… PIGEON_DB_PASS=… php tests/run.php`. They need an empty `pigeon_test` database and refuse any database not ending in `_test`. Citadel can't run them yet (missing PHP extensions and a database login).
 5. **Read first:** `README.md`, `docs/deploy.md`, `docs/sources.md` (which sites allow automated reading, and why), `docs/breeding-model.md` (statistics and every setting), `docs/roadmap.md`.
 
@@ -100,13 +100,14 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
 Details are in the repo's `docs/roadmap.md`.
 
 ## Next steps
-- [ ] Dave: set `alert_to` in the server's config to receive deal emails.
+- [ ] Set `alert_to` in the server's config so deal emails go out. Dave gives the address; an agent sets it.
 - [ ] Decide what to do about the auction site that refuses the server: ask the site, or drop its collector from the schedule.
 - [ ] A way to run the tests on Citadel (needs system installs; Dave's call).
-- [x] Ring reader (`Extract`) fixed 2026-11-30, in the repo only: it now reads rings written number first (e.g. `8007-AU17-BON`), as number-club-year and year first, and no longer swallows nearby words ("AU24 ARZ 2233 was 2024"). Rings with no year ("TENTIL 1081") are still skipped on purpose: they read like bird names.
-- [x] Ring identity: US rings keyed in one standard order (club initial, year, loft, number), done 2026-11-30 in the repo only. A re-key tool updates stored birds and never merges: same-ring pairs go to Review.
-- [ ] Put both ring changes on the server: update the code, re-key the stored birds (dry run first), and add the 33 parents the reader can now read from the first final's listings. Dave's call.
-- [ ] The database tests for the re-key tool haven't run anywhere yet (no database on Citadel). The server dry run is the first real check.
+- [x] Ring reader (`Extract`) fixed and on the server 2026-11-30: it now reads rings written number first (e.g. `8007-AU17-BON`), as number-club-year and year first, and no longer swallows nearby words ("AU24 ARZ 2233 was 2024"). Rings with no year ("TENTIL 1081") are still skipped on purpose: they read like bird names.
+- [x] Ring identity: US rings keyed in one standard order (club initial, year, loft, number), done and on the server 2026-11-30. A re-key tool updates stored birds and never merges: same-ring pairs go to Review.
+- [x] Both ring changes on the server 2026-11-30: 126 stored birds re-keyed with no clashes, and 32 parents added to the first final's birds. The 33rd "parent" was a dam's name ("Pink Gun 202-25"), not a ring; the first load's claim built on it is now marked rejected.
+- [ ] Ring reader: a bird's name with a number in it ("Pink Gun 202-25") can still be read as a ring ("Gun 202-25"). Rare; caught by hand so far.
+- [ ] The re-key tool's own database test still hasn't run anywhere (no database on Citadel). The real run behaved as expected: a second run changed nothing.
 - [ ] Race-year qualification shows "unknown" until "held every year" and "birds that started training" have evidence.
 - [ ] Draft data-access emails to the US one-loft-race result archive operators (WinCompanion, oneloftrace.live).
 - [ ] A race-result importer for result-sheet PDFs and spreadsheets (needs one sample sheet from Dave).
