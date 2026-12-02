@@ -100,6 +100,7 @@ Collection, valuation and physical evaluation are built on top of it. Dave's ful
 Details are in the repo's `docs/roadmap.md`.
 
 ## Next steps
+- [x] API for scripts and crawlers, 2026-12-02: works like Simple Social's (one address, `action=` plus fields, JSON replies, Bearer token). Every page has a read action and every form a write action; tokens are read or write, made and revoked on Settings; the site's API page documents every action. Tested live: all read actions, safe writes, scopes, revoking. Next phase Dave named: visualization (connected web graphs).
 - [ ] Pedigree research loop (started 2026-11-30): reads the published pedigrees of top finishers of the biggest one-loft races into the app, race by race, and flags super birds (birds in several top finishers' pedigrees) on a Super birds page. How: the repo's `top-race-pedigrees` skill. Where it stands: `research/top-race-pedigrees/progress.md` in the repo. First race loaded; the race list is next.
 - [x] Settings page, 2026-11-30: deal-email address with a test-email button, change your password, add a login, reset another login's password. Nothing needs the terminal now. Checked on the server by driving every form in a transaction that was rolled back; the new database tests haven't run (same gap as below).
 - [ ] Dave: put your email on the Settings page and press "Send a test email". The test email hasn't been sent yet, so delivery is unchecked.
